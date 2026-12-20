@@ -137,8 +137,7 @@ DSL](https://img.youtube.com/vi/HI14jk0JIR0/0.jpg)](https://www.youtube.com/watc
 
 ## Docs and tutorials
 
-The full documentation with tutorials is available at
-http://textx.github.io/textX/stable/
+The full documentation with tutorials is available at https://textx.org/docs/
 
 You can also try textX in [our
 playground](https://textx.github.io/textx-playground/). There is a dropdown with
