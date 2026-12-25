@@ -258,7 +258,7 @@ STRICTFLOAT = _(
     "STRICTFLOAT",
     root=True,
 )
-STRING = _(r'("(\\"|[^"])*")|(\'(\\\'|[^\'])*\')', "STRING", root=True)
+STRING = _(r'(\"(\\[\s\S]|[^\"\\])*\")|(\'(\\[\s\S]|[^\'\\])*\')', "STRING", root=True)
 NUMBER = OrderedChoice(nodes=[STRICTFLOAT, INT], rule_name="NUMBER", root=True)
 BASETYPE = OrderedChoice(
     nodes=[NUMBER, FLOAT, BOOL, ID, STRING], rule_name="BASETYPE", root=True
