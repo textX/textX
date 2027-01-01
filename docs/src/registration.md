@@ -324,8 +324,8 @@ given source language name and target language name.
 A generator expects the meta-model of the source language as its first
 argument, then the model, `output_path`, `overwrite`, `debug` and any custom
 arguments. `GeneratorDesc` does not store the meta-model. Get the meta-model
-with `metamodel_for_language` (or look at `language_descriptions()`) and pass
-it to the generator:
+with `metamodel_for_language`, which resolves it from the languages listed by
+`language_descriptions()`, and pass it to the generator:
 
 
 ```python
