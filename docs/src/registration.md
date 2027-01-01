@@ -321,12 +321,19 @@ You can get a reference to a generator by using the [registration API]. For
 example `generator_for_language_target` call will return the generator for the
 given source language name and target language name.
 
+A generator expects the meta-model of the source language as its first
+argument, then the model, `output_path`, `overwrite`, `debug` and any custom
+arguments. `GeneratorDesc` does not store the meta-model. Get the meta-model
+with `metamodel_for_language`, which resolves it from the languages listed by
+`language_descriptions()`, and pass it to the generator:
+
 
 ```python
-from textx import generator_for_language_target
+from textx import generator_for_language_target, metamodel_for_language
 robot_to_java = generator_for_language_target('robot', 'java')
+robot_mm = metamodel_for_language('robot')
 
-robot_to_java(robot_mm, my_model)
+robot_to_java(robot_mm, my_model, output_path=None, overwrite=False, debug=False)
 ```
 
 ```admonish warning
@@ -473,6 +480,10 @@ created and cached for further use.
     - `generator` - a callable of the form:
       `def generator(metamodel, model, output_path, overwrite, debug,
       **custom_args)`
+
+    `GeneratorDesc` does not hold the meta-model. It is passed to the generator
+    callable as its first argument. See [Calling a
+    generator](#calling-a-generator).
 
 - `generator_description(language_name, target_name, any_permitted=False)` -
   return an instance of `GeneratorDesc` with the given language and target. If
